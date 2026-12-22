@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@layer base, theme, components, utilities;
+
+@layer base {
+  :root {
+    /* VoltAgent design tokens (dark canvas only) */
+    --color-canvas: #101010;
+    --color-canvas-soft: #1a1a1a;
+    --color-canvas-text-soft: #f5f6f7;
+    --color-surface-card: #101010;
+    --color-surface-strong: #1a1a1a;
+    --color-surface-dark: #101010;
+    --color-hairline: #3d3a39;
+    --color-hairline-strong: #3d3a39;
+    --color-hairline-soft: #b8b3b0;
+    --color-ink: #f2f2f2;
+    --color-ink-strong: #ffffff;
+    --color-body: #bdbdbd;
+    --color-mute: #8b949e;
+    --color-ink-muted: #bdbdbd;
+    --color-ink-subtle: #8b949e;
+    --color-ink-faint: #8b949e;
+    --color-primary: #00d992;
+    --color-primary-soft: #2fd6a1;
+    --color-primary-deep: #10b981;
+    --color-on-primary: #101010;
+    --color-charcoal: #f2f2f2;
+    --color-control-dark: #1a1a1a;
+
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+
+    --space-xxs: 2px;
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 20px;
+    --space-2xl: 24px;
+    --space-3xl: 32px;
+    --space-4xl: 40px;
+    --space-5xl: 48px;
+    --space-6xl: 64px;
+    --space-gutter: 32px;
+    --space-section: 48px;
+
+    --max-content: 1280px;
+    --max-prose: 632px;
+
+    /* font variables set by next/font in layout */
+    --font-sans: var(--font-inter, "Inter", system-ui, sans-serif);
+    --font-serif: var(--font-inter, "Inter", system-ui, sans-serif);
+    --font-mono: var(--font-jetbrains, "JetBrains Mono", ui-monospace, monospace);
+  }
+
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "calt", "rlig";
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    color: var(--color-ink-strong);
+    letter-spacing: 0;
+    font-weight: 400;
+  }
+
+  .font-serif {
+    font-family: var(--font-sans);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  input, textarea, select {
+    caret-color: var(--color-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-hairline);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-canvas);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-body);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    padding: 8px 16px;
+    z-index: 100;
+    border-radius: var(--radius-sm);
+  }
+  .skip-link:focus {
+    left: 8px;
+    top: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer theme {
+  @theme inline {
+    --color-canvas: var(--color-canvas);
+    --color-canvas-soft: var(--color-canvas-soft);
+    --color-canvas-text-soft: var(--color-canvas-text-soft);
+    --color-surface-card: var(--color-surface-card);
+    --color-surface-strong: var(--color-surface-strong);
+    --color-surface-dark: var(--color-surface-dark);
+    --color-hairline: var(--color-hairline);
+    --color-hairline-strong: var(--color-hairline-strong);
+    --color-hairline-soft: var(--color-hairline-soft);
+    --color-ink: var(--color-ink);
+    --color-ink-strong: var(--color-ink-strong);
+    --color-body: var(--color-body);
+    --color-mute: var(--color-mute);
+    --color-ink-muted: var(--color-ink-muted);
+    --color-ink-subtle: var(--color-ink-subtle);
+    --color-ink-faint: var(--color-ink-faint);
+    --color-primary: var(--color-primary);
+    --color-primary-soft: var(--color-primary-soft);
+    --color-primary-deep: var(--color-primary-deep);
+    --color-on-primary: var(--color-on-primary);
+    --color-charcoal: var(--color-charcoal);
+    --color-control-dark: var(--color-control-dark);
+
+    --font-sans: var(--font-sans);
+    --font-serif: var(--font-serif);
+    --font-mono: var(--font-mono);
+
+    --radius-xs: var(--radius-xs);
+    --radius-sm: var(--radius-sm);
+    --radius-md: var(--radius-md);
+    --radius-lg: var(--radius-lg);
+    --radius-xl: var(--radius-xl);
+    --radius-full: var(--radius-full);
+  }
+}
+
+@utility container-content {
+  max-width: var(--max-content);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+@utility hairline-top {
+  border-top: 1px solid var(--color-hairline);
+}
+
+@utility hairline-bottom {
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+@utility dashed-divider {
+  border-top: 1px dashed rgba(79, 93, 117, 0.4);
+}
