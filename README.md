@@ -22,7 +22,7 @@ A Next.js app that verifies facts with AI + Wikipedia and analyzes images with m
 
 - **Fact Checker**: paste text, pick a Wikipedia language (8 options), and verify each claim against Wikipedia. Returns a credibility score.
 - **Image Analyzer**: upload an image (PNG/JPEG/WebP) to read EXIF metadata and get an AI description, objects, text, and context.
-- Warm ivory Anthropic-inspired UI, light theme only, responsive layout.
+- VoltAgent-inspired dark UI (near-black canvas, electric-green accent), responsive layout.
 
 ## Tech stack
 
@@ -91,7 +91,7 @@ Aplikasi Next.js yang memverifikasi fakta dengan AI + Wikipedia dan menganalisis
 
 - **Pemeriksa Fakta**: tempel teks, pilih bahasa Wikipedia (8 pilihan), dan verifikasi setiap klaim terhadap Wikipedia. Mengembalikan skor kredibilitas.
 - **Analis Gambar**: unggah gambar (PNG/JPEG/WebP) untuk membaca metadata EXIF dan mendapatkan deskripsi AI, objek, teks, dan konteks.
-- Antarmuka hangat bergaya Anthropic, hanya tema terang, tata letak responsif.
+- Antarmuka gelap bergaya VoltAgent (kanvas hampir hitam, aksen hijau elektrik), tata letak responsif.
 
 ## Tumpukan teknologi
 

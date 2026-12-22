@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@layer base, theme, components, utilities;
+@layer theme, base, components, utilities;
 
 @layer base {
   :root {
@@ -52,16 +52,18 @@
     --max-content: 1280px;
     --max-prose: 632px;
 
-    /* font variables set by next/font in layout */
-    --font-sans: var(--font-inter, "Inter", system-ui, sans-serif);
-    --font-serif: var(--font-inter, "Inter", system-ui, sans-serif);
-    --font-mono: var(--font-jetbrains, "JetBrains Mono", ui-monospace, monospace);
+    /* typewriter face (Cutive Mono) set by next/font in layout — one face across the app */
+    --font-sans: var(--font-typewriter, "Cutive Mono", ui-monospace, monospace);
+    --font-serif: var(--font-typewriter, "Cutive Mono", ui-monospace, monospace);
+    --font-mono: var(--font-typewriter, "Cutive Mono", ui-monospace, monospace);
   }
 
   html {
     background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    /* keep the fallback the same visual size as Cutive Mono while it loads */
+    font-size-adjust: from-font;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     font-feature-settings: "calt", "rlig";
@@ -72,6 +74,8 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.65;
+    /* monospace URLs are wide — break them instead of overflowing narrow viewports */
+    overflow-wrap: break-word;
     margin: 0;
   }
 

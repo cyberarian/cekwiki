@@ -184,7 +184,7 @@ type Verification = {
 
 async function verifyClaim(claim: string, wiki: WikiPage | null): Promise<Verification> {
   if (!wiki) {
-    return { status: "error", justification: "No Wikipedia reference found", source_url: "N/A" };
+    return { status: "error", justification: "No Wikipedia reference found" };
   }
   try {
     const data = await groqJson(

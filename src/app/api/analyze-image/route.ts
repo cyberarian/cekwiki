@@ -40,11 +40,11 @@ function parseJson(raw: string) {
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const image: string = body?.image; // base64 (no data uri prefix)
-    const mimeType: string = body?.mimeType || "image/jpeg";
-    const model: string = body?.model || "qwen/qwen3.8-27b";
+    const image = body?.image; // base64 (no data uri prefix)
+    const mimeType: string = typeof body?.mimeType === "string" ? body.mimeType : "image/jpeg";
+    const model: string = typeof body?.model === "string" ? body.model : "qwen/qwen3.8-27b";
 
-    if (!image) return NextResponse.json({ error: "image required" }, { status: 400 });
+    if (typeof image !== "string" || !image) return NextResponse.json({ error: "image required" }, { status: 400 });
 
     if (model === "gemini-helium") {
       const key = process.env.GEMINI_API_KEY;

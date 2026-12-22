@@ -319,6 +319,8 @@ The brand doesn't surface a separate error / warning palette in its public marke
 
 ## Typography
 
+> **Override (current):** this app no longer uses the Inter + SF Mono pairing described below. Per project decision, a single typewriter face — **Cutive Mono** (Google Fonts, weight 400, self-hosted via `next/font/google`, exposed as `--font-typewriter`) — carries *every* typographic role: display, body, buttons, nav, eyebrows, and code chips. `--font-sans`, `--font-serif`, and `--font-mono` all resolve to it, and `font-size-adjust: from-font` on `html` keeps the fallback visually stable while the web font loads. Cutive Mono ships 400 only, so heavier weights (600/700) are browser-synthesized — hierarchy is carried by size, tracking, and color rather than real bold. The original spec below is retained as the upstream Voltagent design reference.
+
 ### Font Family
 Two faces carry the system:
 1. **Inter** for every display, body, button, and link role. Weights 400 / 500 / 600 / 700 are the working set. Used with OpenType features `"calt"` and `"rlig"` enabled across the page so the geometric Inter ligatures and contextual alternates render correctly.
