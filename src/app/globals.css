@@ -52,17 +52,17 @@
     --max-content: 1280px;
     --max-prose: 632px;
 
-    /* typewriter face (Cutive Mono) set by next/font in layout — one face across the app */
-    --font-sans: var(--font-typewriter, "Cutive Mono", ui-monospace, monospace);
-    --font-serif: var(--font-typewriter, "Cutive Mono", ui-monospace, monospace);
-    --font-mono: var(--font-typewriter, "Cutive Mono", ui-monospace, monospace);
+    /* app face (Lekton) set by next/font in layout — one face across the app */
+    --font-sans: var(--font-typewriter, "Lekton", ui-monospace, monospace);
+    --font-serif: var(--font-typewriter, "Lekton", ui-monospace, monospace);
+    --font-mono: var(--font-typewriter, "Lekton", ui-monospace, monospace);
   }
 
   html {
     background: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    /* keep the fallback the same visual size as Cutive Mono while it loads */
+    /* keep the fallback the same visual size as Lekton while it loads */
     font-size-adjust: from-font;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -74,8 +74,9 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.65;
-    /* monospace URLs are wide — break them instead of overflowing narrow viewports */
-    overflow-wrap: break-word;
+    /* monospace URLs and emails are wide — break them instead of overflowing narrow viewports;
+       `anywhere` also shrinks flex-item min-content so long links can't push their row wide */
+    overflow-wrap: anywhere;
     margin: 0;
   }
 

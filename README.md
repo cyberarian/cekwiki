@@ -20,8 +20,10 @@ A Next.js app that verifies facts with AI + Wikipedia and analyzes images with m
 
 ## Features
 
-- **Fact Checker**: paste text, pick a Wikipedia language (8 options), and verify each claim against Wikipedia. Returns a credibility score.
-- **Image Analyzer**: upload an image (PNG/JPEG/WebP) to read EXIF metadata and get an AI description, objects, text, and context.
+- **Fact Checker**: paste text, pick one of 8 Wikipedia languages, and verify each claim against that edition of Wikipedia. Returns a credibility score, per-claim sources, and verbatim Wikipedia quotes. Choose Groq or OpenAI as the AI provider.
+- **Image Analyzer**: upload an image (PNG/JPEG/WebP) to read EXIF metadata and get an AI description, objects, text, and context — powered by Qwen (Groq), GPT-6 Luna (OpenAI), or Gemini Helium (Google AI).
+- **Bring your own API keys**: when the shared free-tier quota runs out, paste your own Groq, Google AI, or OpenAI keys — they stay in your browser and are only sent with your requests.
+- Interface in English and Indonesian; fact-checking against Wikipedia in 8 languages (Indonesian, English, Arabic, French, Spanish, Chinese, Japanese, Russian).
 - VoltAgent-inspired dark UI (near-black canvas, electric-green accent), responsive layout.
 
 ## Tech stack
@@ -29,6 +31,7 @@ A Next.js app that verifies facts with AI + Wikipedia and analyzes images with m
 - Next.js 16 (App Router) + React 19 + TypeScript
 - Tailwind CSS 4
 - Groq SDK (`openai/gpt-oss-120b` for text, `qwen/qwen3.8-27b` for vision)
+- OpenAI SDK (`gpt-6-luna` for text and vision)
 - Google GenAI SDK (`gemini-helium`)
 - `exifr` for EXIF parsing
 
@@ -37,7 +40,7 @@ A Next.js app that verifies facts with AI + Wikipedia and analyzes images with m
 ```bash
 npm install
 cp .env.local.example .env.local
-# fill in GROQ_API_KEY and GEMINI_API_KEY in .env.local
+# fill in GROQ_API_KEY (default provider); GEMINI_API_KEY and OPENAI_API_KEY are optional
 npm run dev
 ```
 
@@ -47,19 +50,22 @@ Open http://localhost:3000.
 
 | Variable | Required | Used by |
 |---|---|---|
-| `GROQ_API_KEY` | yes | Fact Checker + Qwen image analysis |
+| `GROQ_API_KEY` | yes (default path) | Fact Checker + Qwen image analysis |
+| `OPENAI_API_KEY` | optional | OpenAI provider when the user hasn't saved their own key |
 | `GEMINI_API_KEY` | optional | Gemini Helium image analysis |
+
+Users can also add their own keys in the UI (collapsed "Use your own API keys" box on both tool pages) — a user-supplied key always takes precedence over the server key.
 
 ## Models
 
-- Text fact checking: `openai/gpt-oss-120b` (Groq)
+- Text fact checking: `openai/gpt-oss-120b` (Groq, default) or `gpt-6-luna` (OpenAI)
 - Image analysis (default): `qwen/qwen3.8-27b` (Groq)
-- Image analysis (option): `gemini-helium` (Gemini)
+- Image analysis (options): `gpt-6-luna` (OpenAI), `gemini-helium` (Google AI)
 
 ## API routes
 
-- `POST /api/fact-check` — body `{ text, language }`. Returns corrected text, Wikipedia reference, claims, and credibility score.
-- `POST /api/analyze-image` — body `{ image (base64), mimeType, model }`. Returns description, objects, text, features, context.
+- `POST /api/fact-check` — body `{ text, language, uiLanguage?, provider?, apiKey? }`. Returns corrected text, the matched Wikipedia article, claims (status, justification written in the UI language, verbatim quote, source URL), and a credibility score.
+- `POST /api/analyze-image` — body `{ image (base64), mimeType, provider?, apiKey?, uiLanguage? }`. Returns description, objects, text, features, context — written in the UI language (image text stays verbatim).
 
 ## Design
 
@@ -89,8 +95,10 @@ Aplikasi Next.js yang memverifikasi fakta dengan AI + Wikipedia dan menganalisis
 
 ## Fitur
 
-- **Pemeriksa Fakta**: tempel teks, pilih bahasa Wikipedia (8 pilihan), dan verifikasi setiap klaim terhadap Wikipedia. Mengembalikan skor kredibilitas.
-- **Analis Gambar**: unggah gambar (PNG/JPEG/WebP) untuk membaca metadata EXIF dan mendapatkan deskripsi AI, objek, teks, dan konteks.
+- **Pemeriksa Fakta**: tempel teks, pilih salah satu dari 8 bahasa Wikipedia, dan verifikasi setiap klaim terhadap edisi bahasa tersebut. Mengembalikan skor kredibilitas, sumber per klaim, dan kutipan verbatim dari Wikipedia. Pilih Groq atau OpenAI sebagai penyedia AI.
+- **Analis Gambar**: unggah gambar (PNG/JPEG/WebP) untuk membaca metadata EXIF dan mendapatkan deskripsi AI, objek, teks, dan konteks — ditenagai oleh Qwen (Groq), GPT-6 Luna (OpenAI), atau Gemini Helium (Google AI).
+- **Bawa kunci API Anda sendiri**: jika kuota paket gratis bersama habis, tempel kunci Groq, Google AI, atau OpenAI Anda sendiri — kunci tetap di browser dan hanya dikirim bersama permintaan Anda.
+- Antarmuka dalam bahasa Inggris dan Indonesia; pemeriksaan fakta terhadap Wikipedia dalam 8 bahasa (Indonesia, Inggris, Arab, Prancis, Spanyol, Tionghoa, Jepang, Rusia).
 - Antarmuka gelap bergaya VoltAgent (kanvas hampir hitam, aksen hijau elektrik), tata letak responsif.
 
 ## Tumpukan teknologi
@@ -98,6 +106,7 @@ Aplikasi Next.js yang memverifikasi fakta dengan AI + Wikipedia dan menganalisis
 - Next.js 16 (App Router) + React 19 + TypeScript
 - Tailwind CSS 4
 - Groq SDK (`openai/gpt-oss-120b` untuk teks, `qwen/qwen3.8-27b` untuk visi)
+- OpenAI SDK (`gpt-6-luna` untuk teks dan visi)
 - Google GenAI SDK (`gemini-helium`)
 - `exifr` untuk pembacaan EXIF
 
@@ -106,7 +115,7 @@ Aplikasi Next.js yang memverifikasi fakta dengan AI + Wikipedia dan menganalisis
 ```bash
 npm install
 cp .env.local.example .env.local
-# isi GROQ_API_KEY dan GEMINI_API_KEY di .env.local
+# isi GROQ_API_KEY (penyedia default); GEMINI_API_KEY dan OPENAI_API_KEY bersifat opsional
 npm run dev
 ```
 
@@ -116,19 +125,22 @@ Buka http://localhost:3000.
 
 | Variabel | Wajib | Digunakan oleh |
 |---|---|---|
-| `GROQ_API_KEY` | ya | Pemeriksa Fakta + analisis gambar Qwen |
+| `GROQ_API_KEY` | ya (jalur default) | Pemeriksa Fakta + analisis gambar Qwen |
+| `OPENAI_API_KEY` | opsional | Penyedia OpenAI jika pengguna belum menyimpan kunci sendiri |
 | `GEMINI_API_KEY` | opsional | Analisis gambar Gemini Helium |
+
+Pengguna juga dapat menambahkan kunci mereka sendiri melalui antarmuka (kotak "Gunakan kunci API Anda sendiri" yang terlipat di kedua halaman alat) — kunci milik pengguna selalu didahulukan daripada kunci server.
 
 ## Model
 
-- Pemeriksaan fakta teks: `openai/gpt-oss-120b` (Groq)
+- Pemeriksaan fakta teks: `openai/gpt-oss-120b` (Groq, default) atau `gpt-6-luna` (OpenAI)
 - Analisis gambar (default): `qwen/qwen3.8-27b` (Groq)
-- Analisis gambar (opsi): `gemini-helium` (Gemini)
+- Analisis gambar (opsi): `gpt-6-luna` (OpenAI), `gemini-helium` (Google AI)
 
 ## Rute API
 
-- `POST /api/fact-check` — body `{ text, language }`. Mengembalikan teks terkoreksi, referensi Wikipedia, klaim, dan skor kredibilitas.
-- `POST /api/analyze-image` — body `{ image (base64), mimeType, model }`. Mengembalikan deskripsi, objek, teks, fitur, dan konteks.
+- `POST /api/fact-check` — body `{ text, language, uiLanguage?, provider?, apiKey? }`. Mengembalikan teks terkoreksi, artikel Wikipedia yang cocok, klaim (status, justifikasi ditulis dalam bahasa antarmuka, kutipan verbatim, URL sumber), dan skor kredibilitas.
+- `POST /api/analyze-image` — body `{ image (base64), mimeType, provider?, apiKey?, uiLanguage? }`. Mengembalikan deskripsi, objek, teks, fitur, konteks — ditulis dalam bahasa antarmuka (teks pada gambar tetap verbatim).
 
 ## Desain
 

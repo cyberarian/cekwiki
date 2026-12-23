@@ -1,16 +1,18 @@
 "use client";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
+import { useApiKeys } from "@/lib/api-keys";
+import ApiKeyBox from "@/components/api-key-box";
 
 const LANGS = [
-  { code: "id", label: "Indonesian" },
-  { code: "en", label: "US English" },
-  { code: "ar", label: "Arabic" },
-  { code: "zh", label: "Chinese" },
-  { code: "ja", label: "Japanese" },
-  { code: "es", label: "Spanish" },
-  { code: "fr", label: "French" },
-  { code: "ru", label: "Russian" },
+  { code: "id" },
+  { code: "en" },
+  { code: "ar" },
+  { code: "zh" },
+  { code: "ja" },
+  { code: "es" },
+  { code: "fr" },
+  { code: "ru" },
 ];
 
 type ClaimResult = {
@@ -23,11 +25,15 @@ type ClaimResult = {
 };
 
 export default function FactCheckerPage() {
-  const { t } = useLanguage();
+  const { t, lang: uiLang } = useLanguage();
   const [lang, setLang] = useState("id");
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [provider, setProvider] = useState<"groq" | "openai">("groq");
+  // Bumped when a key/rate-limit error arrives so the key box auto-expands.
+  const [keySignal, setKeySignal] = useState(0);
+  const { keys, save, remove } = useApiKeys();
   type FactCheckResponse = {
   correctedText?: string;
   wiki?: { title?: string; url?: string };
@@ -48,10 +54,36 @@ export default function FactCheckerPage() {
       const res = await fetch("/api/fact-check", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, language: lang }),
+        body: JSON.stringify({
+          text,
+          language: lang,
+          uiLanguage: uiLang,
+          provider,
+          apiKey: provider === "openai" ? keys.openai : keys.groq,
+        }),
       });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.error || t.factChecker.requestFailed);
+      if (!res.ok) {
+        const code = (json as { code?: string }).code;
+        const msg =
+          code === "text_required"
+            ? t.errors.textRequired
+            : code === "word_limit"
+              ? t.errors.wordLimit
+              : code === "rate_limited"
+                ? t.errors.rateLimited
+                : code === "invalid_key"
+                  ? t.errors.invalidKey
+                  : code === "key_missing"
+                    ? t.errors.keyMissing
+                    : res.status >= 500
+                      ? t.errors.server
+                      : (json as { error?: string }).error || t.factChecker.requestFailed;
+        if (code === "rate_limited" || code === "invalid_key" || code === "key_missing") {
+          setKeySignal((n) => n + 1);
+        }
+        throw new Error(msg);
+      }
       setData(json);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : t.factChecker.requestFailed);
@@ -69,6 +101,33 @@ export default function FactCheckerPage() {
 
   const words = text.split(/\s+/).filter(Boolean).length;
 
+  const langLabel = (code: string) =>
+    (t.factChecker.langs as Record<string, string>)[code] ?? code;
+  const statusLabel = (s: string) =>
+    (t.factChecker.status as Record<string, string>)[s] ?? s;
+
+  // Sources actually used to verify the claims (per-claim Wikipedia articles),
+  // falling back to the article matched to the full text when no claim has one.
+  const sources: Array<[string, string]> = [];
+  const seen = new Set<string>();
+  const titleFromUrl = (u: string) => {
+    try {
+      const seg = new URL(u).pathname.split("/").pop() || "";
+      return decodeURIComponent(seg).replace(/_/g, " ");
+    } catch {
+      return u;
+    }
+  };
+  for (const c of data?.claims ?? []) {
+    if (c.source_url && !seen.has(c.source_url)) {
+      seen.add(c.source_url);
+      sources.push([c.source_url, titleFromUrl(c.source_url)]);
+    }
+  }
+  if (!sources.length && data?.wiki?.url) {
+    sources.push([data.wiki.url, data.wiki.title || titleFromUrl(data.wiki.url)]);
+  }
+
   return (
     <div>
       <p className="mb-2 font-mono text-[14px] font-semibold uppercase tracking-[2.52px] text-[var(--color-mute)]">
@@ -83,12 +142,12 @@ export default function FactCheckerPage() {
 
       <div className="grid grid-cols-1 gap-px border border-[var(--color-hairline)] bg-[var(--color-hairline)] rounded-[8px] lg:grid-cols-2">
         <div className="bg-[var(--color-canvas)] p-6">
-      <form onSubmit={check} className="mb-8">
+      <form onSubmit={check}>
         <fieldset className="mb-6 border-0 p-0">
           <legend className="mb-2 text-[12px] font-semibold uppercase tracking-[2.52px] text-[var(--color-mute)]">
             {t.factChecker.wikiLang}
           </legend>
-          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Wikipedia language">
+          <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t.factChecker.wikiLang}>
             {LANGS.map((l) => (
               <button
                 key={l.code}
@@ -111,7 +170,7 @@ export default function FactCheckerPage() {
                     : "border-[var(--color-hairline)] bg-[var(--color-canvas)] text-[var(--color-body)] hover:border-[var(--color-primary)] hover:text-[var(--color-ink)]"
                 }`}
               >
-                {l.label}
+                {langLabel(l.code)}
               </button>
             ))}
           </div>
@@ -135,21 +194,44 @@ export default function FactCheckerPage() {
           {t.factChecker.wordCount.replace("{words}", String(words))}
         </p>
 
-        <button
-          type="submit"
-          disabled={loading || !text.trim()}
-          className="mt-4 inline-flex h-11 items-center rounded-[6px] bg-[var(--color-primary)] px-6 text-[16px] font-semibold text-[var(--color-on-primary)] transition-opacity disabled:opacity-50"
-        >
-          {loading ? t.factChecker.checking : t.factChecker.checkFacts}
-        </button>
+        <div className="mt-4 flex flex-wrap items-end gap-4">
+          <div>
+            <label
+              htmlFor="fact-provider"
+              className="mb-2 block text-[12px] font-semibold uppercase tracking-[2.52px] text-[var(--color-mute)]"
+            >
+              {t.factChecker.provider}
+            </label>
+            <select
+              id="fact-provider"
+              value={provider}
+              onChange={(e) => setProvider(e.target.value as "groq" | "openai")}
+              className="h-11 rounded-[6px] border border-[var(--color-hairline)] bg-[var(--color-canvas-soft)] px-3 text-[16px] text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
+            >
+              <option value="groq">{t.factChecker.providers.groq}</option>
+              <option value="openai" disabled={!keys.openai}>
+                {t.factChecker.providers.openai}
+                {keys.openai ? "" : " —"}
+              </option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading || !text.trim()}
+            className="inline-flex h-11 items-center rounded-[6px] bg-[var(--color-primary)] px-6 text-[16px] font-semibold text-[var(--color-on-primary)] transition-opacity disabled:opacity-50"
+          >
+            {loading ? t.factChecker.checking : t.factChecker.checkFacts}
+          </button>
+        </div>
       </form>
         </div>
 
         <div className="bg-[var(--color-canvas)] p-6">
       {!data && !error && !loading && (
-        <div className="rounded-[8px] border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-4 text-[14px] text-[var(--color-body)]">
+        <p className="text-[14px] text-[var(--color-body)]">
           {t.factChecker.emptyResults}
-        </div>
+        </p>
       )}
       {error && (
         <p role="alert" className="mb-6 text-[14px] text-[var(--color-primary)]">
@@ -167,17 +249,22 @@ export default function FactCheckerPage() {
               {t.factChecker.corrected}
             </p>
           )}
-          {data.wiki && (
+          {sources.length > 0 && (
             <p className="mb-6 text-[14px] text-[var(--color-body)]">
-              {t.factChecker.reference}{" "}
-              <a
-                className="text-[var(--color-primary-deep)] underline underline-offset-2 hover:text-[var(--color-primary)]"
-                href={data.wiki.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {data.wiki.title}
-              </a>
+              {sources.length > 1 ? t.factChecker.references : t.factChecker.reference}{" "}
+              {sources.map(([url, title], i) => (
+                <Fragment key={url}>
+                  {i > 0 && ", "}
+                  <a
+                    className="text-[var(--color-primary-deep)] underline underline-offset-2 hover:text-[var(--color-primary)]"
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {title}
+                  </a>
+                </Fragment>
+              ))}
             </p>
           )}
           {data.claims?.length ? (
@@ -189,9 +276,9 @@ export default function FactCheckerPage() {
                     className="border border-[var(--color-hairline)] rounded-[8px] p-4 bg-[var(--color-canvas)]"
                   >
                     <span
-                      className={`inline-block rounded-[9999px] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[2.52px] ${statusColor(c.status)}`}
+                      className={`inline-block rounded-[9999px] px-2 py-0.5 text-[12px] font-semibold uppercase tracking-[2.52px] ${statusColor(c.status)}`}
                     >
-                      {c.status}
+                      {statusLabel(c.status)}
                     </span>
                     <p className="mt-2 text-[16px] font-semibold leading-[24px] text-[var(--color-ink-strong)]">
                       {t.factChecker.claim.replace("{claim}", c.claim)}
@@ -247,6 +334,14 @@ export default function FactCheckerPage() {
       )}
         </div>
       </div>
+
+      <ApiKeyBox
+        providers={["groq", "gemini", "openai"]}
+        openSignal={keySignal > 0}
+        keys={keys}
+        save={save}
+        remove={remove}
+      />
     </div>
   );
 }

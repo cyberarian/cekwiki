@@ -45,7 +45,7 @@ export default function SiteNav() {
 
   return (
     <>
-      <nav aria-label="Primary" className="hidden items-center gap-2 lg:flex">
+      <nav aria-label={t.nav.primary} className="hidden items-center gap-2 lg:flex">
         {nav.map((n) => (
           <Link
             key={n.href}
@@ -74,7 +74,7 @@ export default function SiteNav() {
         className="absolute left-0 right-0 top-full border-b border-[var(--color-hairline)] bg-[var(--color-canvas)] lg:hidden"
       >
         <nav
-          aria-label="Primary"
+          aria-label={t.nav.primary}
           className="mx-auto flex max-w-[1280px] flex-col gap-1 px-[32px] py-4"
         >
           {nav.map((n) => (

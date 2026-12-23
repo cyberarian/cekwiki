@@ -61,6 +61,12 @@ export default function AboutPage() {
           </li>
           <li>
             <span className="font-semibold text-[var(--color-ink-strong)]">
+              {t.about.openai}
+            </span>{" "}
+            — {t.about.openaiDesc}
+          </li>
+          <li>
+            <span className="font-semibold text-[var(--color-ink-strong)]">
               {t.about.gemini}
             </span>{" "}
             — {t.about.geminiDesc}
@@ -68,6 +74,15 @@ export default function AboutPage() {
         </ul>
         <p className="mt-3 text-[16px] leading-[26px] text-[var(--color-body)]">
           {t.about.advancedImageEnd}
+        </p>
+      </section>
+
+      <section className="mt-8 rounded-[8px] border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-6">
+        <h2 className="mb-3 text-[20px] font-semibold leading-[28px] text-[var(--color-ink-strong)]">
+          {t.about.ownKeys}
+        </h2>
+        <p className="text-[16px] leading-[26px] text-[var(--color-body)]">
+          {t.about.ownKeysDesc}
         </p>
       </section>
 

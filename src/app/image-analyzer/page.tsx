@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import * as exifr from "exifr";
 import { useLanguage } from "@/lib/i18n";
+import { useApiKeys } from "@/lib/api-keys";
+import ApiKeyBox from "@/components/api-key-box";
 
 type Analysis = {
   description?: string;
@@ -12,10 +14,13 @@ type Analysis = {
 };
 
 export default function ImageAnalyzerPage() {
-  const { t } = useLanguage();
+  const { t, lang: uiLang } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
-  const [model, setModel] = useState("qwen/qwen3.8-27b");
+  const [provider, setProvider] = useState<"groq" | "openai" | "gemini">("groq");
+  // Bumped when a key/rate-limit error arrives so the key box auto-expands.
+  const [keySignal, setKeySignal] = useState(0);
+  const { keys, save, remove } = useApiKeys();
   const [metadata, setMetadata] = useState<{
     name: string;
     size: number;
@@ -73,10 +78,34 @@ export default function ImageAnalyzerPage() {
       const res = await fetch("/api/analyze-image", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ image: b64, mimeType: file.type || "image/jpeg", model }),
+        body: JSON.stringify({
+          image: b64,
+          mimeType: file.type || "image/jpeg",
+          provider,
+          apiKey: keys[provider],
+          uiLanguage: uiLang,
+        }),
       });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.error || t.imageAnalyzer.requestFailed);
+      if (!res.ok) {
+        const code = (json as { code?: string }).code;
+        const msg =
+          code === "image_required"
+            ? t.errors.imageRequired
+            : code === "rate_limited"
+              ? t.errors.rateLimited
+              : code === "invalid_key"
+                ? t.errors.invalidKey
+                : code === "key_missing"
+                  ? t.errors.keyMissing
+                  : res.status >= 500
+                    ? t.errors.server
+                    : (json as { error?: string }).error || t.imageAnalyzer.requestFailed;
+        if (code === "rate_limited" || code === "invalid_key" || code === "key_missing") {
+          setKeySignal((n) => n + 1);
+        }
+        throw new Error(msg);
+      }
       setAnalysis(json);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : t.imageAnalyzer.requestFailed);
@@ -103,28 +132,37 @@ export default function ImageAnalyzerPage() {
             <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[2.52px] text-[var(--color-mute)]">
               {t.imageAnalyzer.uploadImage}
             </span>
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) onFile(f);
-                e.target.value = "";
-              }}
-              className="block w-full text-[14px] text-[var(--color-ink)] file:mr-3 file:rounded-[6px] file:border file:border-[var(--color-hairline)] file:bg-[var(--color-canvas-soft)] file:px-3 file:py-1.5 file:text-[14px] file:text-[var(--color-ink)]"
-            />
+            <span className="relative block">
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) onFile(f);
+                  e.target.value = "";
+                }}
+                className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              />
+              <span className="flex h-9 max-w-full items-center gap-2 truncate rounded-[6px] border border-[var(--color-hairline)] bg-[var(--color-canvas-soft)] px-3 text-[14px] text-[var(--color-ink)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-[var(--color-primary)]">
+                <span className="truncate">{file ? file.name : t.imageAnalyzer.chooseFile}</span>
+              </span>
+            </span>
           </label>
           <label>
             <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[2.52px] text-[var(--color-mute)]">
               {t.imageAnalyzer.aiModel}
             </span>
             <select
-              value={model}
-              onChange={(e) => setModel(e.target.value)}
-              className="h-9 rounded-[6px] border border-[var(--color-hairline)] bg-[var(--color-canvas-soft)] px-3 text-[14px] text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
+              value={provider}
+              onChange={(e) => setProvider(e.target.value as "groq" | "openai" | "gemini")}
+              className="h-9 max-w-full rounded-[6px] border border-[var(--color-hairline)] bg-[var(--color-canvas-soft)] px-3 text-[14px] text-[var(--color-ink)] focus:border-[var(--color-primary)] focus:outline-none"
             >
-              <option value="qwen/qwen3.8-27b">Qwen 3.8 27B (Groq)</option>
-              <option value="gemini-helium">Google Gemini Helium</option>
+              <option value="groq">{t.imageAnalyzer.providers.groq}</option>
+              <option value="openai" disabled={!keys.openai}>
+                {t.imageAnalyzer.providers.openai}
+                {keys.openai ? "" : " —"}
+              </option>
+              <option value="gemini">{t.imageAnalyzer.providers.gemini}</option>
             </select>
           </label>
         </div>
@@ -156,7 +194,7 @@ export default function ImageAnalyzerPage() {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={preview}
-                alt="Uploaded image preview"
+                alt={t.imageAnalyzer.previewAlt}
                 className="max-h-80 rounded-[4px]"
               />
             )}
@@ -252,6 +290,14 @@ export default function ImageAnalyzerPage() {
           )}
         </section>
       )}
+
+      <ApiKeyBox
+        providers={["groq", "gemini", "openai"]}
+        openSignal={keySignal > 0}
+        keys={keys}
+        save={save}
+        remove={remove}
+      />
     </div>
   );
 }
