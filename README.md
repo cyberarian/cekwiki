@@ -18,12 +18,17 @@ A Next.js app that verifies facts with AI + Wikipedia and analyzes images with m
 
 ![Image Analyzer page](./screenshots/image-analyzer.png)
 
+### About
+
+![About page](./screenshots/about.png)
+
 ## Features
 
 - **Fact Checker**: paste text, pick one of 8 Wikipedia languages, and verify each claim against that edition of Wikipedia. Returns a credibility score, per-claim sources, and verbatim Wikipedia quotes. Choose Groq or OpenAI as the AI provider.
 - **Image Analyzer**: upload an image (PNG/JPEG/WebP) to read EXIF metadata and get an AI description, objects, text, and context — powered by Qwen (Groq), GPT-6 Luna (OpenAI), or Gemini Helium (Google AI).
 - **Bring your own API keys**: when the shared free-tier quota runs out, paste your own Groq, Google AI, or OpenAI keys — they stay in your browser and are only sent with your requests.
 - Interface in English and Indonesian; fact-checking against Wikipedia in 8 languages (Indonesian, English, Arabic, French, Spanish, Chinese, Japanese, Russian).
+- **About page**: the story behind CekWiki — the vision models on offer, how bring-your-own API keys work, the creator's background, and how to contribute, collaborate, or sponsor. Released under the GNU Affero General Public License v3.0 (AGPL-3.0).
 - VoltAgent-inspired dark UI (near-black canvas, electric-green accent), responsive layout.
 
 ## Tech stack
@@ -93,12 +98,17 @@ Aplikasi Next.js yang memverifikasi fakta dengan AI + Wikipedia dan menganalisis
 
 ![Halaman analis gambar](./screenshots/image-analyzer.png)
 
+### Tentang
+
+![Halaman tentang](./screenshots/about.png)
+
 ## Fitur
 
 - **Pemeriksa Fakta**: tempel teks, pilih salah satu dari 8 bahasa Wikipedia, dan verifikasi setiap klaim terhadap edisi bahasa tersebut. Mengembalikan skor kredibilitas, sumber per klaim, dan kutipan verbatim dari Wikipedia. Pilih Groq atau OpenAI sebagai penyedia AI.
 - **Analis Gambar**: unggah gambar (PNG/JPEG/WebP) untuk membaca metadata EXIF dan mendapatkan deskripsi AI, objek, teks, dan konteks — ditenagai oleh Qwen (Groq), GPT-6 Luna (OpenAI), atau Gemini Helium (Google AI).
 - **Bawa kunci API Anda sendiri**: jika kuota paket gratis bersama habis, tempel kunci Groq, Google AI, atau OpenAI Anda sendiri — kunci tetap di browser dan hanya dikirim bersama permintaan Anda.
 - Antarmuka dalam bahasa Inggris dan Indonesia; pemeriksaan fakta terhadap Wikipedia dalam 8 bahasa (Indonesia, Inggris, Arab, Prancis, Spanyol, Tionghoa, Jepang, Rusia).
+- **Halaman Tentang**: kisah di balik CekWiki — model visi yang ditawarkan, cara kerja kunci API milik pengguna, latar belakang kreator, serta cara berkontribusi, berkolaborasi, atau mensponsori. Dirilis di bawah lisensi GNU Affero General Public License v3.0 (AGPL-3.0).
 - Antarmuka gelap bergaya VoltAgent (kanvas hampir hitam, aksen hijau elektrik), tata letak responsif.
 
 ## Tumpukan teknologi
