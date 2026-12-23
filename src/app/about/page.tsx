@@ -16,41 +16,28 @@ export default function AboutPage() {
           <h1 className="mb-4 text-[36px] font-normal leading-[40px] tracking-[-0.9px] text-[var(--color-ink-strong)]">
             {t.about.title}
           </h1>
-          <p>{t.about.welcome}</p>
+          <p>{t.about.intro1}</p>
           <p>
-            {t.about.reincarnationA}
+            {t.about.originA}
             <a
               href="https://factcheckerid.streamlit.app/"
               target="_blank"
               rel="noopener noreferrer"
               className={linkCls}
             >
-              {t.about.reincarnationUrl}
+              {t.about.originLink}
             </a>
-            {t.about.reincarnationB}
+            {t.about.originB}
           </p>
-          <p>
-            {t.about.inspired}{" "}
-            <a
-              href="https://parafactai.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkCls}
-            >
-              https://parafactai.com/
-            </a>
-            {t.about.inspiredEnd}
-          </p>
-          <p>{t.about.empowered}</p>
         </div>
       </section>
 
       <section className="mt-8 rounded-[8px] border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-6">
         <h2 className="mb-3 text-[20px] font-semibold leading-[28px] text-[var(--color-ink-strong)]">
-          {t.about.advancedImage}
+          {t.about.imageAnalysis}
         </h2>
         <p className="mb-3 text-[16px] leading-[26px] text-[var(--color-body)]">
-          {t.about.advancedImageDesc}
+          {t.about.imageAnalysisDesc}
         </p>
         <ul className="space-y-2 text-[16px] text-[var(--color-body)]">
           <li>
@@ -73,7 +60,7 @@ export default function AboutPage() {
           </li>
         </ul>
         <p className="mt-3 text-[16px] leading-[26px] text-[var(--color-body)]">
-          {t.about.advancedImageEnd}
+          {t.about.imageAnalysisEnd}
         </p>
       </section>
 
@@ -81,64 +68,49 @@ export default function AboutPage() {
         <h2 className="mb-3 text-[20px] font-semibold leading-[28px] text-[var(--color-ink-strong)]">
           {t.about.ownKeys}
         </h2>
-        <p className="text-[16px] leading-[26px] text-[var(--color-body)]">
-          {t.about.ownKeysDesc}
-        </p>
-      </section>
-
-      <section className="mt-8 rounded-[8px] border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-6">
-        <h2 className="mb-3 text-[20px] font-semibold leading-[28px] text-[var(--color-ink-strong)]">
-          {t.about.aboutMe}
-        </h2>
         <div className="space-y-4 text-[16px] leading-[26px] text-[var(--color-body)]">
-          <p>{t.about.aboutMe1}</p>
-          <p>{t.about.aboutMe2}</p>
-          <p>{t.about.aboutMe3}</p>
-          <p>{t.about.aboutMe4}</p>
+          <p>{t.about.ownKeysDesc}</p>
+          <p>{t.about.ownKeysEnd}</p>
         </div>
       </section>
 
       <section className="mt-8 rounded-[8px] border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-6">
         <h2 className="mb-3 text-[20px] font-semibold leading-[28px] text-[var(--color-ink-strong)]">
-          {t.about.openToWork}
+          {t.about.creator}
+        </h2>
+        <div className="space-y-4 text-[16px] leading-[26px] text-[var(--color-body)]">
+          <p>{t.about.creator1}</p>
+          <p>{t.about.creator2}</p>
+        </div>
+      </section>
+
+      <section className="mt-8 rounded-[8px] border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-6">
+        <h2 className="mb-3 text-[20px] font-semibold leading-[28px] text-[var(--color-ink-strong)]">
+          {t.about.contribute}
         </h2>
         <div className="space-y-4 text-[16px] leading-[26px] text-[var(--color-body)]">
           <p>
-            {t.about.openToWork1}{" "}
+            {t.about.licenseA}
             <a
-              href="mailto:cyberariani@gmail.com"
+              href="https://www.gnu.org/licenses/agpl-3.0.html"
+              target="_blank"
+              rel="noopener noreferrer"
               className={linkCls}
             >
-              cyberariani@gmail.com
+              {t.about.licenseLink}
             </a>
-            .
+            {t.about.licenseB}
           </p>
-          <p>{t.about.openToWork2}</p>
-          <p>{t.about.openToWork3}</p>
+          <p>{t.about.contribute2}</p>
+          <p>{t.about.contribute3}</p>
+          <p>{t.about.contribute4}</p>
+          <p>
+            {t.about.contact}{" "}
+            <a href={`mailto:${t.about.email}`} className={linkCls}>
+              {t.about.email}
+            </a>
+          </p>
         </div>
-      </section>
-
-      <section className="mt-8 rounded-[8px] border border-[var(--color-hairline)] bg-[var(--color-canvas)] p-6">
-        <h2 className="mb-3 text-[20px] font-semibold leading-[28px] text-[var(--color-ink-strong)]">
-          {t.about.maintainer}
-        </h2>
-        <dl className="space-y-2 text-[16px] text-[var(--color-ink)]">
-          <div className="flex gap-3">
-            <dt className="font-semibold text-[var(--color-body)]">{t.about.name}</dt>
-            <dd>Adnuri Mohamidi</dd>
-          </div>
-          <div className="flex gap-3">
-            <dt className="font-semibold text-[var(--color-body)]">{t.about.email}</dt>
-            <dd>
-              <a
-                href="mailto:cyberariani@gmail.com"
-                className={linkCls}
-              >
-                cyberariani@gmail.com
-              </a>
-            </dd>
-          </div>
-        </dl>
       </section>
     </div>
   );

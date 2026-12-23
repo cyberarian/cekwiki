@@ -113,36 +113,45 @@ const en = {
   about: {
     badge: "ABOUT",
     title: "About CekWiki 🎯",
-    welcome: "Welcome to CekWiki, an open-source tool designed to help users verify information against reliable Wikipedia sources. My goal is to make fact-checking accessible to everyone, supporting multilingual functionality in eight languages, including Indonesian, English, Arabic, French, Spanish, Chinese, Japanese, and Russian.",
-    reincarnationA: "CekWiki is the reincarnation of my earlier Streamlit project, FactChecker_ID (",
-    reincarnationUrl: "https://factcheckerid.streamlit.app/",
-    reincarnationB: "), built two years ago.",
-    inspired: "Inspired by the work of",
-    inspiredEnd: ", a pioneering platform in this space, I aim to create a tool that is both accurate and accessible. However, I acknowledge that this app is far from perfection and satisfaction, and I'm committed to continually improving and refining it to meet the evolving needs of users.",
-    empowered: "Empowered by an open-weight large language model served through Groq®, a state-of-the-art AI inference technology, CekWiki delivers efficient processing and faster results.",
-    advancedImage: "Advanced Image Analysis",
-    advancedImageDesc: "Explore the power of cutting-edge multimodal AI with our flexible image analysis tool. Users can switch between advanced vision models:",
+    intro1:
+      "CekWiki is an open-source AI-powered tool for fact-checking against Wikipedia sources and analyzing images using multimodal AI. It supports eight languages: Indonesian, English, Arabic, French, Spanish, Chinese, Japanese, and Russian.",
+    originA: "Originally developed as ",
+    originLink: "FactChecker_ID",
+    originB:
+      ", a Streamlit project launched two years ago, CekWiki has evolved into a more flexible platform for accessible information verification.",
+    imageAnalysis: "AI-Powered Image Analysis",
+    imageAnalysisDesc:
+      "CekWiki offers multiple vision models, allowing users to choose the technology that best suits their needs:",
     qwen: "Qwen 3.8 27B (Groq)",
-    qwenDesc: "efficient image processing with quick and accurate visual insights.",
+    qwenDesc: "Efficient image processing.",
     openai: "GPT-6 Luna (OpenAI)",
-    openaiDesc: "cost-efficient vision model for fast, high-volume image analysis.",
+    openaiDesc: "Fast, cost-efficient image analysis.",
     gemini: "Google Gemini Helium",
-    geminiDesc: "advanced multimodal model combining visual and contextual reasoning.",
-    advancedImageEnd: "By offering multiple AI models, we empower users to choose the most suitable technology for their specific image analysis needs, ensuring flexibility and precision in visual information processing.",
-    ownKeys: "Bring your own API keys",
-    ownKeysDesc: "CekWiki runs on shared free-tier quotas from Groq, Google AI, and OpenAI. When a quota runs out — or if you simply prefer your own — every tool includes a key box where you can add your own API keys. They are stored only in this browser and are sent to this app's server solely together with your requests. You can also choose which AI provider handles each check or analysis.",
-    aboutMe: "About Me",
-    aboutMe1: "I'm Adnuri Mohamidi, a librarian graduate with a strong interest in data and AI technology, and the creator and maintainer of CekWiki. With a background in the media industry as a Reference Librarian, I've developed a passion for using AI to make a positive impact and promoting fact-based discourse.",
-    aboutMe2: "As a non-developer with a strong interest in AI, I've built CekWiki using various coding agents through FreeBuff and OpenCode. I believe that by working together, we can make a significant difference in promoting fact-based discourse and reducing the spread of misinformation.",
-    aboutMe3: "If you're interested in joining this initiative, I invite you to contribute to the project by submitting a pull request or reaching out to me directly. Your expertise and ideas can help us improve and expand the capabilities of CekWiki, making it an even more effective tool for promoting media literacy and combating misinformation.",
-    aboutMe4: "Together, let's work towards a more informed and responsible online community, leveraging the power of AI and our collective expertise to make a positive impact!",
-    openToWork: "Open to Work",
-    openToWork1: "I'm open to full-time or part-time opportunities, both within and outside of this project. If you're interested in exploring potential collaborations or employment opportunities, please don't hesitate to reach out to me",
-    openToWork2: "With a diverse range of experiences across multiple sectors, I've had the privilege of working on projects in law, academia, and the automotive industry. Notably, I've served as a Reference Librarian in the media industry, where I provided research support and information literacy training to journalists and media professionals, honing my skills in information retrieval and dissemination.",
-    openToWork3: "As a librarian with a strong interest in data and AI technology, I have had the opportunity to explore and develop skills in various areas. With a solid foundation in online research and information literacy, I am well-versed in leveraging digital tools and resources to uncover insights and drive decision-making. My familiarity with AI concepts, particularly large language models (LLMs), has allowed me to stay up-to-date with the latest advancements in natural language processing and machine learning.",
-    maintainer: "Maintainer",
-    name: "Name",
-    email: "Email",
+    geminiDesc: "Multimodal visual and contextual reasoning.",
+    imageAnalysisEnd:
+      "Model availability may vary as providers update their services.",
+    ownKeys: "Bring Your Own API Keys",
+    ownKeysDesc:
+      "CekWiki uses shared free-tier quotas from Groq. Users can provide their own API keys when quotas run out or when they prefer a specific provider.",
+    ownKeysEnd:
+      "API keys are stored locally in the browser and transmitted to the server only with the corresponding requests. Users can also select their preferred AI provider for each tool.",
+    creator: "About the Creator",
+    creator1:
+      "I'm Adnuri Mohamidi, a library science graduate with a background in education, law, media and automotive services. My interests lie at the intersection of information retrieval, data, and artificial intelligence.",
+    creator2:
+      "CekWiki grew from my interest in applying AI to information verification. Built with the assistance of coding agents, this project reflects my belief that technology and information literacy can work together to encourage more informed public discourse.",
+    contribute: "Contribute, Collaborate & Sponsor",
+    licenseA: "CekWiki is an independent open-source project released under the ",
+    licenseLink: "GNU Affero General Public License v3.0 (AGPL-3.0)",
+    licenseB: ".",
+    contribute2:
+      "Contributions, suggestions, and collaborations are welcome. News organizations, media outlets, foundations, institutions, and individuals are also invited to support the project's sustainability through sponsorship or funding.",
+    contribute3:
+      "Your support helps cover infrastructure, API usage, development, and ongoing maintenance, keeping CekWiki accessible and useful to the public.",
+    contribute4:
+      "Whether you contribute code, share expertise, establish an institutional partnership, or provide financial support, you're helping sustain an independent initiative for information verification.",
+    contact: "Contact:",
+    email: "cyberariani@gmail.com",
   },
   disclaimer: {
     badge: "DISCLAIMER",
@@ -165,7 +174,7 @@ const en = {
   },
   footer: {
     tagline: "Verify facts with AI + Wikipedia. Analyze images with multimodal AI.",
-    copyright: "© CekWiki. Independent project.",
+    copyright: "© CekWiki. Independent open-source project.",
   },
   errors: {
     server: "Something went wrong. Please try again.",
@@ -298,36 +307,46 @@ const id: typeof en = {
   about: {
     badge: "TENTANG",
     title: "Tentang CekWiki 🎯",
-    welcome: "Selamat datang di CekWiki, alat sumber terbuka yang dirancang untuk membantu pengguna memverifikasi informasi terhadap sumber Wikipedia yang andal. Tujuan saya adalah membuat pemeriksaan fakta dapat diakses oleh semua orang, mendukung fungsionalitas multibahasa dalam delapan bahasa, termasuk Indonesia, Inggris, Arab, Prancis, Spanyol, Cina, Jepang, dan Rusia.",
-    reincarnationA: "CekWiki adalah reinkarnasi dari proyek Streamlit saya sebelumnya, FactChecker_ID (",
-    reincarnationUrl: "https://factcheckerid.streamlit.app/",
-    reincarnationB: "), yang dibangun dua tahun lalu.",
-    inspired: "Terinspirasi oleh karya",
-    inspiredEnd: ", platform perintis di bidang ini, saya bertujuan menciptakan alat yang akurat dan mudah diakses. Namun, saya mengakui aplikasi ini jauh dari kesempurnaan, dan saya berkomitmen untuk terus meningkatkan dan menyempurnakannya agar memenuhi kebutuhan pengguna yang terus berkembang.",
-    empowered: "Didukung oleh model bahasa besar sumber terbuka yang disajikan melalui Groq®, teknologi inferensi AI mutakhir, CekWiki memberikan pemrosesan efisien dan hasil yang lebih cepat.",
-    advancedImage: "Analisis Gambar Lanjutan",
-    advancedImageDesc: "Jelajahi kekuatan AI multimodal mutakhir dengan alat analisis gambar fleksibel kami. Pengguna dapat beralih antara model visi canggih:",
+    intro1:
+      "CekWiki adalah alat sumber terbuka bertenaga AI untuk memeriksa fakta terhadap sumber Wikipedia serta menganalisis gambar menggunakan AI multimodal. CekWiki mendukung delapan bahasa: Indonesia, Inggris, Arab, Prancis, Spanyol, Cina, Jepang, dan Rusia.",
+    originA: "Awalnya dikembangkan sebagai ",
+    originLink: "FactChecker_ID",
+    originB:
+      ", proyek Streamlit yang diluncurkan dua tahun lalu, CekWiki kini berkembang menjadi platform yang lebih fleksibel untuk verifikasi informasi yang mudah diakses.",
+    imageAnalysis: "Analisis Gambar Berbasis AI",
+    imageAnalysisDesc:
+      "CekWiki menawarkan beberapa model visi, sehingga pengguna dapat memilih teknologi yang paling sesuai dengan kebutuhan mereka:",
     qwen: "Qwen 3.8 27B (Groq)",
-    qwenDesc: "pemrosesan gambar efisien dengan wawasan visual yang cepat dan akurat.",
+    qwenDesc: "Pemrosesan gambar yang efisien.",
     openai: "GPT-6 Luna (OpenAI)",
-    openaiDesc: "model visi hemat biaya untuk analisis gambar cepat dan bertvolume tinggi.",
+    openaiDesc: "Analisis gambar yang cepat dan hemat biaya.",
     gemini: "Google Gemini Helium",
-    geminiDesc: "model multimodal canggih yang menggabungkan penalaran visual dan kontekstual.",
-    advancedImageEnd: "Dengan menawarkan beberapa model AI, kami memberdayakan pengguna untuk memilih teknologi yang paling sesuai dengan kebutuhan analisis gambar spesifik mereka, memastikan fleksibilitas dan presisi dalam pemrosesan informasi visual.",
-    ownKeys: "Bawa kunci API Anda sendiri",
-    ownKeysDesc: "CekWiki berjalan dengan kuota paket gratis bersama dari Groq, Google AI, dan OpenAI. Jika kuota habis — atau Anda lebih suka memakai milik sendiri — setiap alat menyediakan kotak kunci untuk menambahkan kunci API Anda sendiri. Kunci disimpan hanya di browser ini dan dikirim ke server aplikasi ini hanya bersama permintaan Anda. Anda juga dapat memilih penyedia AI yang menangani setiap pemeriksaan atau analisis.",
-    aboutMe: "Tentang Saya",
-    aboutMe1: "Saya Adnuri Mohamidi, lulusan perpustakaan dengan minat kuat pada data dan teknologi AI, serta pencipta dan pengelola CekWiki. Dengan latar belakang di industri media sebagai Pustakawan Referensi, saya mengembangkan minat dalam menggunakan AI untuk memberikan dampak positif dan mendorong wacana berbasis fakta.",
-    aboutMe2: "Sebagai non-pengembang dengan minat kuat pada AI, saya membangun CekWiki menggunakan berbagai agen kode melalui FreeBuff dan OpenCode. Saya percaya bahwa dengan bekerja sama, kita dapat membuat perbedaan signifikan dalam mendorong wacana berbasis fakta dan mengurangi penyebaran misinformasi.",
-    aboutMe3: "Jika Anda tertarik bergabung dalam inisiatif ini, saya mengundang Anda untuk berkontribusi pada proyek dengan mengirimkan pull request atau menghubungi saya langsung. Keahlian dan ide Anda dapat membantu kami meningkatkan dan memperluas kemampuan CekWiki, menjadikannya alat yang lebih efektif untuk mendorong literasi media dan melawan misinformasi.",
-    aboutMe4: "Mari bersama-sama bekerja menuju komunitas daring yang lebih terinformasi dan bertanggung jawab, memanfaatkan kekuatan AI dan keahlian kolektif kita untuk memberikan dampak positif!",
-    openToWork: "Terbuka untuk Bekerja",
-    openToWork1: "Saya terbuka untuk peluang penuh waktu atau paruh waktu, baik dalam maupun di luar proyek ini. Jika Anda tertarik mengeksplorasi kolaborasi atau peluang kerja potensial, jangan ragu menghubungi saya",
-    openToWork2: "Dengan beragam pengalaman di berbagai sektor, saya berkesempatan bekerja pada proyek di bidang hukum, akademik, dan industri otomotif. Khususnya, saya pernah menjadi Pustakawan Referensi di industri media, memberikan dukungan penelitian dan pelatihan literasi informasi kepada jurnalis dan profesional media, mengasah keterampilan dalam pengambilan dan penyebaran informasi.",
-    openToWork3: "Sebagai pustakawan dengan minat kuat pada data dan teknologi AI, saya berkesempatan mengeksplorasi dan mengembangkan keterampilan di berbagai bidang. Dengan dasar yang kuat dalam penelitian daring dan literasi informasi, saya terbiasa memanfaatkan alat dan sumber daya digital untuk mengungkap wawasan dan mendorong pengambilan keputusan. Familiaritas saya dengan konsep AI, khususnya model bahasa besar (LLM), memungkinkan saya tetap mutakhir dengan perkembangan terbaru dalam pemrosesan bahasa alami dan pembelajaran mesin.",
-    maintainer: "Pengelola",
-    name: "Nama",
-    email: "Email",
+    geminiDesc: "Penalaran visual dan kontekstual multimodal.",
+    imageAnalysisEnd:
+      "Ketersediaan model dapat berubah seiring pembaruan layanan oleh para penyedia.",
+    ownKeys: "Bawa Kunci API Anda Sendiri",
+    ownKeysDesc:
+      "CekWiki menggunakan kuota paket gratis bersama dari Groq. Pengguna dapat menyediakan kunci API mereka sendiri saat kuota habis atau saat lebih menyukai penyedia tertentu.",
+    ownKeysEnd:
+      "Kunci API disimpan secara lokal di browser dan dikirim ke server hanya bersama permintaan yang bersangkutan. Pengguna juga dapat memilih penyedia AI pilihan mereka untuk setiap alat.",
+    creator: "Tentang Kreator",
+    creator1:
+      "Saya Adnuri Mohamidi, lulusan ilmu perpustakaan dengan latar belakang di bidang pendidikan, hukum, media, serta layanan otomotif. Minat saya terletak pada persimpangan informasi, data, dan kecerdasan buatan.",
+    creator2:
+      "CekWiki lahir dari minat saya dalam menerapkan AI untuk verifikasi informasi. Dibangun dengan bantuan agen pemrograman, proyek ini mencerminkan keyakinan saya bahwa teknologi dan literasi informasi dapat bekerja sama untuk mendorong wacana publik yang lebih terinformasi.",
+    contribute: "Berkontribusi, Berkolaborasi & Mendukung",
+    licenseA:
+      "CekWiki adalah proyek independen sumber terbuka yang dirilis di bawah ",
+    licenseLink: "GNU Affero General Public License v3.0 (AGPL-3.0)",
+    licenseB: ".",
+    contribute2:
+      "Kontribusi, saran, dan kolaborasi sangat diharapkan. Organisasi berita, media, yayasan, institusi, dan individu juga diundang untuk mendukung keberlanjutan proyek ini melalui sponsor atau pendanaan.",
+    contribute3:
+      "Dukungan Anda membantu menanggung infrastruktur, penggunaan API, pengembangan, serta pemeliharaan berkelanjutan, sehingga CekWiki tetap dapat diakses dan bermanfaat bagi publik.",
+    contribute4:
+      "Baik Anda berkontribusi kode, berbagi keahlian, menjalin kemitraan institusional, maupun memberikan dukungan finansial, Anda turut menopang inisiatif independen untuk verifikasi informasi.",
+    contact: "Kontak:",
+    email: "cyberariani@gmail.com",
   },
   disclaimer: {
     badge: "PENAFIAN",
@@ -350,7 +369,7 @@ const id: typeof en = {
   },
   footer: {
     tagline: "Verifikasi fakta dengan AI + Wikipedia. Analisis gambar dengan AI multimodal.",
-    copyright: "© CekWiki. Proyek independen.",
+    copyright: "© CekWiki. Proyek open-source independen.",
   },
   errors: {
     server: "Terjadi kesalahan. Silakan coba lagi.",
